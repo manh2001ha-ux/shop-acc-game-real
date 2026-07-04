@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOTBOX — Chợ Acc Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --panel:#121722;
+    --panel-2:#171d2b;
+    --line:#242c3d;
+    --text:#E7E9EE;
+    --text-dim:#8891A3;
+    --gold:#F0B429;
+    --purple:#8B5CF6;
+    --blue:#3B9AE1;
+    --green:#34D399;
+    --danger:#F0526A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Roboto',sans-serif; font-weight:700;}
+
+  /* NAV */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(18,23,34,0.9), rgba(18,23,34,0.6));
+    position:sticky; top:0; z-index:50; backdrop-filter:blur(6px);
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .box{
+    width:34px; height:34px; border-radius:8px;
+    background:linear-gradient(135deg, var(--gold), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Roboto',sans-serif; font-weight:700; color:#0B0E14; font-size:16px;
+  }
+  .brand h1{font-size:20px; letter-spacing:0.04em;}
+  .brand h1 span{color:var(--gold);}
+  .tabs{display:flex; gap:6px; background:var(--panel); padding:4px; border-radius:10px; border:1px solid var(--line);}
+  .tab-btn{
+    padding:8px 18px; border-radius:8px; border:none; background:transparent;
+    color:var(--text-dim); font-family:'Roboto',sans-serif; font-weight:500; font-size:14px;
+    cursor:pointer; letter-spacing:0.03em; transition:all .15s;
+  }
+  .tab-btn.active{background:var(--panel-2); color:var(--gold); box-shadow:0 0 0 1px var(--line) inset;}
+  .tab-btn:hover:not(.active){color:var(--text);}
+
+  main{max-width:1180px; margin:0 auto; padding:36px 32px 80px;}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1.2fr 1fr; gap:28px;
+    padding:32px; border-radius:16px; margin-bottom:44px;
+    background:radial-gradient(circle at 85% 20%, rgba(139,92,246,0.18), transparent 55%),
+               radial-gradient(circle at 10% 90%, rgba(240,180,41,0.12), transparent 55%),
+               var(--panel);
+    border:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold);
+    letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .hero h2{font-size:38px; line-height:1.15; margin-bottom:14px;}
+  .hero h2 em{font-style:normal; color:var(--purple);}
+  .hero p{color:var(--text-dim); font-size:15px; line-height:1.6; max-width:440px; margin-bottom:20px;}
+  .stat-row{display:flex; gap:26px;}
+  .stat-row div{border-left:2px solid var(--line); padding-left:12px;}
+  .stat-row .num{font-family:'Roboto',sans-serif; font-weight:700; font-size:24px; color:var(--text);}
+  .stat-row .lbl{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em;}
+
+  .featured-card{
+    background:var(--panel-2); border:1px solid var(--purple); border-radius:14px;
+    padding:18px; position:relative; overflow:hidden; align-self:center;
+    box-shadow:0 0 40px -10px rgba(139,92,246,0.35);
+  }
+  .featured-card .tag{
+    position:absolute; top:14px; right:14px; font-size:10px; font-family:'JetBrains Mono';
+    color:var(--purple); border:1px solid var(--purple); padding:3px 8px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .featured-card .icon{font-size:40px; margin-bottom:10px;}
+  .featured-card h3{font-family:'Roboto'; font-weight:700; font-size:19px; margin-bottom:4px;}
+  .featured-card .game{color:var(--text-dim); font-size:12px; margin-bottom:14px;}
+  .featured-card .price{font-family:'JetBrains Mono'; color:var(--gold); font-size:22px; font-weight:500;}
+
+  /* FILTER BAR */
+  .filter-bar{display:flex; gap:10px; margin-bottom:0; flex-wrap:wrap;}
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    flex-wrap:wrap; margin-bottom:24px;
+  }
+  .toolbar-controls{display:flex; gap:10px; flex-wrap:wrap;}
+  .select-control{
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    font-family:'Inter'; font-size:13px; padding:8px 14px; border-radius:20px;
+    cursor:pointer; appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%238891A3'/></svg>");
+    background-repeat:no-repeat; background-position:right 12px center; padding-right:28px;
+  }
+  .select-control:hover{border-color:var(--text-dim);}
+  .select-control:focus{outline:2px solid var(--purple); outline-offset:1px;}
+  .chip{
+    padding:7px 16px; border-radius:20px; border:1px solid var(--line); background:var(--panel);
+    color:var(--text-dim); font-size:13px; cursor:pointer; font-family:'Inter'; transition:all .15s;
+  }
+  .chip.active{background:var(--gold); color:#14100a; border-color:var(--gold); font-weight:600;}
+  .chip:hover:not(.active){border-color:var(--text-dim); color:var(--text);}
+
+  /* GRID */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:18px;}
+  .card{
+    background:var(--panel); border-radius:14px; border:1px solid var(--line);
+    padding:0; overflow:hidden; transition:transform .18s, box-shadow .18s; position:relative;
+  }
+  .card:hover{transform:translateY(-4px);}
+  .card .thumb{
+    height:110px; display:flex; align-items:center; justify-content:center; font-size:48px;
+    background:linear-gradient(135deg, var(--panel-2), var(--bg));
+    border-bottom:1px solid var(--line); position:relative;
+  }
+  .gallery-badge{
+    position:absolute; bottom:8px; right:8px; background:rgba(11,14,20,0.8); color:var(--text);
+    font-size:11px; font-family:'JetBrains Mono'; padding:3px 8px; border-radius:20px; border:1px solid var(--line);
+  }
+  .rarity-tag{
+    position:absolute; top:10px; left:10px; font-size:10px; font-family:'JetBrains Mono';
+    padding:3px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:0.06em; font-weight:500;
+  }
+  .r-thuong{border:1px solid var(--green); color:var(--green);}
+  .r-hiem{border:1px solid var(--blue); color:var(--blue);}
+  .r-cuchiem{border:1px solid var(--purple); color:var(--purple);}
+  .r-huyenthoai{border:1px solid var(--gold); color:var(--gold); box-shadow:0 0 12px -2px var(--gold);}
+  .card.rar-huyenthoai{border-color:var(--gold);}
+  .card.rar-cuchiem{border-color:var(--purple);}
+  .card.rar-hiem{border-color:var(--blue);}
+
+  .card-body{padding:16px;}
+  .card-body .game-lbl{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;}
+  .card-body h4{font-family:'Roboto'; font-weight:700; font-size:17px; margin-bottom:8px;}
+  .meta-row{display:flex; gap:12px; margin-bottom:12px; font-size:12px; color:var(--text-dim);}
+  .meta-row b{color:var(--text); font-weight:500;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line);}
+  .price-tag{font-family:'JetBrains Mono'; color:var(--gold); font-weight:500; font-size:16px;}
+  .buy-btn{
+    background:var(--gold); color:#14100a; border:none; padding:7px 16px; border-radius:8px;
+    font-weight:600; font-size:13px; cursor:pointer; font-family:'Inter';
+  }
+  .buy-btn:hover{background:#ffcf5c;}
+
+  /* ADMIN */
+  .admin-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+  .admin-head h2{font-family:'Roboto'; font-weight:700; font-size:26px;}
+  .admin-head-right{display:flex; align-items:center; gap:12px;}
+  .logout-btn{
+    background:transparent; border:1px solid var(--line); color:var(--text-dim);
+    padding:9px 16px; border-radius:9px; font-size:13px; cursor:pointer; font-family:'Inter';
+  }
+  .logout-btn:hover{border-color:var(--danger); color:var(--danger);}
+
+  .login-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:32px;
+    width:100%; max-width:360px; text-align:left;
+  }
+  .login-card .lock-icon{
+    width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--gold), var(--purple));
+    display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;
+  }
+  .login-card h3{font-family:'Roboto'; font-weight:700; font-size:19px; margin-bottom:6px;}
+  .login-card p{color:var(--text-dim); font-size:13px; margin-bottom:20px;}
+  .login-error{
+    color:var(--danger); font-size:12px; margin-top:-6px; margin-bottom:12px; display:none;
+  }
+  .login-error.show{display:block;}
+  .add-btn{
+    background:var(--purple); color:#fff; border:none; padding:10px 20px; border-radius:9px;
+    font-weight:600; cursor:pointer; font-size:14px; display:flex; align-items:center; gap:6px;
+  }
+  .add-btn:hover{background:#9d6ffb;}
+  table{width:100%; border-collapse:collapse; background:var(--panel); border-radius:12px; overflow:hidden; border:1px solid var(--line);}
+  th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim); padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel-2);}
+  td{padding:12px 16px; border-bottom:1px solid var(--line); font-size:14px;}
+  tr:last-child td{border-bottom:none;}
+  .row-actions{display:flex; gap:8px;}
+  .icon-btn{
+    background:transparent; border:1px solid var(--line); color:var(--text-dim); width:32px; height:32px;
+    border-radius:7px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:hover{border-color:var(--gold); color:var(--gold);}
+  .icon-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+
+  /* MODAL */
+  .overlay{
+    position:fixed; inset:0; background:rgba(5,7,12,0.7); display:none;
+    align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px;
+    width:100%; max-width:440px; max-height:90vh; overflow-y:auto;
+  }
+  .modal h3{font-family:'Roboto'; font-weight:700; font-size:20px; margin-bottom:18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:12px; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--line); border-radius:8px;
+    padding:10px 12px; color:var(--text); font-family:'Inter'; font-size:14px;
+  }
+  .field textarea{resize:vertical; min-height:60px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--purple); outline-offset:1px;}
+
+  .combo-wrap{position:relative;}
+  .combo-list{
+    position:absolute; top:calc(100% + 6px); left:0; right:0; background:var(--panel-2);
+    border:1px solid var(--line); border-radius:10px; overflow-y:auto; max-height:220px;
+    z-index:20; display:none; box-shadow:0 14px 32px -10px rgba(0,0,0,0.55);
+  }
+  .combo-list.show{display:block;}
+  .combo-option{padding:10px 14px; font-size:14px; color:var(--text); cursor:pointer;}
+  .combo-option:hover{background:var(--bg);}
+  .combo-option.selected{background:rgba(240,180,41,0.14); color:var(--gold); font-weight:600;}
+
+  .upload-box{
+    display:flex; align-items:center; gap:14px; border:1px dashed var(--line); border-radius:10px;
+    padding:12px; background:var(--bg); cursor:pointer; transition:border-color .15s;
+  }
+  .upload-box:hover{border-color:var(--purple);}
+  .upload-text{font-size:13px; color:var(--text-dim);}
+  .upload-text b{color:var(--text); font-weight:500;}
+  .upload-box input[type="file"]{display:none;}
+
+  .code-wrap{display:flex; gap:8px;}
+  .code-wrap input{
+    font-family:'JetBrains Mono'; letter-spacing:0.04em; color:var(--gold); background:var(--panel-2);
+    cursor:default;
+  }
+  .code-refresh{
+    flex-shrink:0; background:transparent; border:1px solid var(--line); color:var(--text-dim);
+    width:42px; border-radius:8px; cursor:pointer; font-size:15px;
+  }
+  .code-refresh:hover{border-color:var(--purple); color:var(--purple);}
+  .code-badge{
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--text-dim); letter-spacing:0.03em;
+  }
+  .code-badge b{color:var(--gold);}
+  .avatar-preview-box{
+    width:160px; aspect-ratio:1720/1080; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel-2); overflow:hidden; display:flex; align-items:center; justify-content:center;
+    font-size:28px;
+  }
+  .avatar-preview-box img{width:100%; height:100%; object-fit:cover;}
+  .avatar-actions{display:flex; gap:8px; margin-top:10px;}
+  .small-btn{
+    padding:6px 14px; border-radius:7px; border:1px solid var(--line); background:transparent;
+    color:var(--text-dim); font-size:12px; cursor:pointer; font-family:'Inter';
+  }
+  .small-btn:hover{border-color:var(--purple); color:var(--text);}
+  .small-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+
+  /* Ảnh chi tiết */
+  .detail-hint{font-size:11px; color:var(--gold); margin-top:10px;}
+  .detail-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:10px; margin-top:12px;}
+  .detail-thumb{
+    position:relative; border-radius:8px; overflow:hidden; border:1px solid var(--line);
+    aspect-ratio:1720/1080; background:var(--panel-2); cursor:pointer;
+  }
+  .detail-thumb img{width:100%; height:100%; object-fit:cover;}
+  .detail-thumb .del-btn{
+    position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:6px;
+    background:rgba(240,82,106,0.92); color:#fff; border:none; cursor:pointer; font-size:12px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .detail-thumb .del-btn:hover{background:var(--danger);}
+
+  /* Lightbox */
+  .lightbox-overlay{
+    position:fixed; inset:0; background:rgba(5,7,12,0.92); display:none; z-index:150;
+    align-items:center; justify-content:center; flex-direction:column; padding:30px;
+  }
+  .lightbox-overlay.show{display:flex;}
+  .lightbox-close{
+    position:absolute; top:20px; right:24px; background:transparent; border:none; color:var(--text);
+    font-size:28px; cursor:pointer;
+  }
+  .lightbox-stage{display:flex; align-items:center; gap:18px; max-width:100%;}
+  .lightbox-arrow{
+    background:var(--panel-2); border:1px solid var(--line); color:var(--text); width:44px; height:44px;
+    border-radius:50%; cursor:pointer; font-size:18px; flex-shrink:0;
+  }
+  .lightbox-arrow:hover{border-color:var(--gold); color:var(--gold);}
+  .lightbox-img{max-width:min(78vw,900px); max-height:64vh; object-fit:contain; border-radius:12px; border:1px solid var(--line);}
+  .lightbox-caption{color:var(--text-dim); font-size:13px; margin-top:14px;}
+  .lightbox-thumbs{display:flex; gap:8px; overflow-x:auto; margin-top:16px; max-width:90vw; padding-bottom:4px;}
+  .lightbox-thumbs img{
+    width:70px; aspect-ratio:1720/1080; object-fit:cover; border-radius:6px; cursor:pointer;
+    opacity:0.5; border:2px solid transparent; transition:opacity .15s, border-color .15s;
+  }
+  .lightbox-thumbs img.active{opacity:1; border-color:var(--gold);}
+  .modal-actions{display:flex; gap:10px; margin-top:20px;}
+  .btn-secondary{flex:1; background:transparent; border:1px solid var(--line); color:var(--text-dim); padding:10px; border-radius:8px; cursor:pointer; font-weight:600;}
+  .btn-primary{flex:1; background:var(--gold); border:none; color:#14100a; padding:10px; border-radius:8px; cursor:pointer; font-weight:600;}
+
+  .toast{
+    position:fixed; bottom:24px; right:24px; background:var(--panel-2); border:1px solid var(--gold);
+    color:var(--text); padding:12px 20px; border-radius:10px; font-size:14px; z-index:200;
+    display:none; box-shadow:0 8px 24px -6px rgba(0,0,0,0.5);
+  }
+  .toast.show{display:block; animation:fadein .2s;}
+  @keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .empty-state{text-align:center; padding:60px 20px; color:var(--text-dim);}
+  .empty-state .icon{font-size:40px; margin-bottom:12px;}
+
+  footer{text-align:center; padding:24px; color:var(--text-dim); font-size:12px; border-top:1px solid var(--line);}
+
+  @media (max-width:720px){
+    .hero{grid-template-columns:1fr;}
+    nav{padding:14px 16px;}
+    main{padding:24px 16px 60px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="tabs">
+    <button class="tab-btn active" data-view="shop">Cửa hàng</button>
+    <button class="tab-btn" data-view="admin">Quản trị</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- SHOP VIEW -->
+  <section id="view-shop">
+    <div class="toolbar">
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="toolbar-controls">
+        <select class="select-control" id="prime-filter">
+          <option value="all">Tất cả cấp Prime</option>
+        </select>
+        <select class="select-control" id="sort-select">
+          <option value="default">Mới nhất</option>
+          <option value="price-asc">Giá: Thấp đến cao</option>
+          <option value="price-desc">Giá: Cao đến thấp</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="shop-grid"></div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="view-admin" style="display:none;">
+    <div class="admin-head">
+      <h2>Quản lý acc</h2>
+      <div class="admin-head-right">
+        <button class="logout-btn" id="logout-btn">Đăng xuất</button>
+        <button class="add-btn" id="open-add">+ Thêm acc mới</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Ảnh</th><th>Mã số</th><th>Game</th><th>Tiêu đề</th><th>Rank</th><th>Giá</th><th>Độ hiếm</th><th></th></tr>
+      </thead>
+      <tbody id="admin-tbody"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>Liên hệ Zalo 0365818471 hoặc 0827068888 để giao dịch</footer>
+
+<!-- MODAL FORM -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modal-title">Thêm acc mới</h3>
+    <div class="field combo-field">
+      <label>Game</label>
+      <div class="combo-wrap">
+        <input type="text" id="f-game" placeholder="VD: Liên Quân" autocomplete="off">
+        <div class="combo-list" id="game-list"></div>
+      </div>
+    </div>
+    <div class="field combo-field">
+      <label>Cấp Prime</label>
+      <div class="combo-wrap">
+        <input type="text" id="f-rank" placeholder="VD: Prime 6" autocomplete="off">
+        <div class="combo-list" id="rank-list"></div>
+      </div>
+    </div>
+    <div class="field"><label>Giá (VNĐ)</label><input id="f-price" type="number" placeholder="VD: 250000"></div>
+    <div class="field">
+      <label>Mã số acc</label>
+      <div class="code-wrap">
+        <input id="f-code" readonly>
+        <button type="button" class="code-refresh" id="code-refresh" title="Tạo mã mới">↻</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ảnh đại diện <span style="color:var(--text-dim); text-transform:none;">(khuyên dùng tỉ lệ 1720×1080)</span></label>
+      <div class="avatar-preview-box" id="avatar-preview">🖼️</div>
+      <div class="avatar-actions">
+        <label class="small-btn" style="cursor:pointer;">Thay đổi<input type="file" id="f-avatar" accept="image/*" style="display:none;"></label>
+        <button type="button" class="small-btn danger" id="remove-avatar">Xóa</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ảnh chi tiết <span style="color:var(--text-dim); text-transform:none;">(nhiều ảnh, tỉ lệ 1720×1080)</span></label>
+      <label class="small-btn" style="cursor:pointer; display:inline-block;">Chọn tệp<input type="file" id="f-details" accept="image/*" multiple style="display:none;"></label>
+      <div class="detail-hint">Bấm vào ảnh để xem to, bấm 🗑 để xóa ảnh khỏi danh sách.</div>
+      <div class="detail-grid" id="detail-grid"></div>
+    </div>
+    <div class="field"><label>Icon (emoji, dùng khi không có ảnh đại diện)</label><input id="f-icon" placeholder="VD: 🎮" maxlength="2"></div>
+    <div class="field"><label>Mô tả ngắn</label><textarea id="f-desc" placeholder="Mô tả acc..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancel-btn">Hủy</button>
+      <button class="btn-primary" id="save-btn">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- LOGIN ADMIN -->
+<div class="overlay" id="login-overlay">
+  <div class="login-card">
+    <div class="lock-icon">🔒</div>
+    <h3>Đăng nhập Quản trị</h3>
+    <p>Nhập tài khoản quản trị để vào trang quản lý acc.</p>
+    <div class="field"><label>Tài khoản</label><input id="login-user" placeholder="admin" autocomplete="off"></div>
+    <div class="field"><label>Mật khẩu</label><input id="login-pass" type="password" placeholder="••••••••"></div>
+    <div class="login-error" id="login-error">Sai tài khoản hoặc mật khẩu.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="login-cancel">Hủy</button>
+      <button class="btn-primary" id="login-submit">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <div class="lightbox-stage">
+    <button class="lightbox-arrow" id="lb-prev">‹</button>
+    <img class="lightbox-img" id="lightbox-img" src="">
+    <button class="lightbox-arrow" id="lb-next">›</button>
+  </div>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+  <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://uutwtlvosdhhtfirpfpt.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_loc1oo2_87PNvSHPWtr3kw_jGcaYC4R';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let accounts = [];
+let editingId = null;
+let activeFilter = 'all';
+let sortOrder = 'default';
+let primeFilter = 'all';
+const primeOptions = ['Prime 8','Prime 7','Prime 6','Prime 5','Prime 4','Prime 3','Prime 2','Prime 1'];
+let currentAvatar = null; // ảnh đại diện đang chọn trong form
+let currentDetailImages = []; // danh sách ảnh chi tiết đang chọn trong form
+
+const seed = [
+  {id:1, code:'LB-7K2X9A', game:'Liên Quân', title:'Liên Quân · Prime 8', rank:'Prime 8', price:1200000, icon:'👑', desc:'Full 68 tướng, 120 skin, đăng nhập được cả FB & số điện thoại.'},
+  {id:2, code:'LB-4M9P2Q', game:'FreeFire', title:'FreeFire · Prime 7', rank:'Prime 7', price:850000, icon:'🔥', desc:'Kho skin súng huyền thoại, nhiều skin AK, M4 giới hạn, pet max cấp.'},
+  {id:3, code:'LB-T6H3W8', game:'TFT', title:'TFT · Prime 6', rank:'Prime 6', price:450000, icon:'🎯', desc:'Rank cao, đủ trang bị tiểu ngạch, nhiều pet cảnh giới hạn.'},
+  {id:4, code:'LB-R2Y7NC', game:'Roblox', title:'Roblox · Prime 6', rank:'Prime 6', price:620000, icon:'⚔️', desc:'Nhiều limited item hiếm, Robux dư, tài khoản uy tín lâu năm.'},
+  {id:5, code:'LB-Q8V4KD', game:'Liên Quân', title:'Liên Quân · Prime 5', rank:'Prime 5', price:280000, icon:'🛡️', desc:'120 tướng, 40 skin, một số skin Legendary.'},
+  {id:6, code:'LB-J5N7XW', game:'FreeFire', title:'FreeFire · Prime 3', rank:'Prime 3', price:65000, icon:'🎮', desc:'Acc mới lên rank, phù hợp người mới, đủ chức năng cơ bản.'},
+  {id:7, code:'LB-9C3M6T', game:'TFT', title:'TFT · Prime 2', rank:'Prime 2', price:90000, icon:'🕹️', desc:'Acc giá rẻ tập chơi, phù hợp luyện rank.'},
+  {id:8, code:'LB-W4K8YP', game:'Roblox', title:'Roblox · Prime 1', rank:'Prime 1', price:150000, icon:'🌸', desc:'Acc khởi đầu, vài item cơ bản, phù hợp người mới bắt đầu.'},
+];
+
+function rarityOf(price){
+  if(price >= 800000) return {key:'huyenthoai', label:'Huyền Thoại', cls:'r-huyenthoai', card:'rar-huyenthoai'};
+  if(price >= 300000) return {key:'cuchiem', label:'Cực Hiếm', cls:'r-cuchiem', card:'rar-cuchiem'};
+  if(price >= 100000) return {key:'hiem', label:'Hiếm', cls:'r-hiem', card:'rar-hiem'};
+  return {key:'thuong', label:'Thường', cls:'r-thuong', card:''};
+}
+
+function fmt(n){ return n.toLocaleString('vi-VN') + ' đ'; }
+
+// Chuyển 1 dòng dữ liệu từ Supabase (cột "description") sang object dùng trong UI (field "desc")
+function rowToAccount(row){
+  return {
+    id: row.id,
+    code: row.code,
+    game: row.game,
+    title: row.title,
+    rank: row.rank,
+    price: Number(row.price),
+    icon: row.icon,
+    desc: row.description || '',
+    avatar: row.avatar || null,
+    images: row.images || []
+  };
+}
+
+// Chuyển object trong UI sang payload để ghi vào Supabase (field "desc" -> cột "description")
+function accountToRow(payload){
+  return {
+    code: payload.code,
+    game: payload.game,
+    title: payload.title,
+    rank: payload.rank,
+    price: payload.price,
+    icon: payload.icon,
+    description: payload.desc,
+    avatar: payload.avatar,
+    images: payload.images
+  };
+}
+
+async function loadAccounts(){
+  try{
+    const { data, error } = await supabaseClient.from('accounts').select('*').order('id', {ascending:true});
+    if(error) throw error;
+    accounts = data.map(rowToAccount);
+  }catch(e){
+    console.error('Supabase load error', e);
+    accounts = seed;
+    showToast('Không kết nối được database, đang hiện dữ liệu mẫu tạm thời.');
+  }
+  render();
+}
+
+function render(){
+  renderFilters();
+  renderGrid();
+  renderAdmin();
+}
+
+function renderFilters(){
+  const games = ['all', ...new Set(accounts.map(a=>a.game))];
+  const bar = document.getElementById('filter-bar');
+  bar.innerHTML = games.map(g => `<button class="chip ${activeFilter===g?'active':''}" data-game="${g}">${g==='all'?'Tất cả':g}</button>`).join('');
+  bar.querySelectorAll('.chip').forEach(chip=>{
+    chip.onclick = ()=>{ activeFilter = chip.dataset.game; render(); };
+  });
+}
+
+function renderGrid(){
+  const grid = document.getElementById('shop-grid');
+  let list = activeFilter==='all' ? [...accounts] : accounts.filter(a=>a.game===activeFilter);
+  if(primeFilter !== 'all'){
+    list = list.filter(a => a.rank === primeFilter);
+  }
+  if(sortOrder === 'price-asc'){
+    list.sort((a,b)=>a.price-b.price);
+  }else if(sortOrder === 'price-desc'){
+    list.sort((a,b)=>b.price-a.price);
+  }
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="icon">📭</div>Chưa có acc nào khớp bộ lọc.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(a=>{
+    const r = rarityOf(a.price);
+    const thumbInner = a.avatar ? `<img src="${a.avatar}" style="width:100%;height:100%;object-fit:cover;">` : a.icon;
+    const galleryCount = (a.images && a.images.length) ? a.images.length + (a.avatar?1:0) : (a.avatar?1:0);
+    const galleryBadge = galleryCount > 0 ? `<span class="gallery-badge" data-gallery="${a.id}">🖼 ${galleryCount}</span>` : '';
+    return `
+    <div class="card ${r.card}">
+      <span class="rarity-tag ${r.cls}">${r.label}</span>
+      <div class="thumb" data-gallery="${a.id}" style="cursor:${galleryCount?'pointer':'default'};">${thumbInner}${galleryBadge}</div>
+      <div class="card-body">
+        <div class="game-lbl">${a.game}</div>
+        <h4>${a.title}</h4>
+        <div class="meta-row"><span>Rank: <b>${a.rank}</b></span><span class="code-badge">Mã: <b>${a.code || '—'}</b></span></div>
+        <div class="card-foot">
+          <span class="price-tag">${fmt(a.price)}</span>
+          <button class="buy-btn" data-id="${a.id}">Mua ngay</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.buy-btn').forEach(btn=>{
+    btn.onclick = ()=> showToast('Đây là bản demo — chưa kết nối thanh toán thật 🙂');
+  });
+  grid.querySelectorAll('[data-gallery]').forEach(el=>{
+    el.onclick = ()=> openLightbox(Number(el.dataset.gallery));
+  });
+}
+
+function renderAdmin(){
+  const tbody = document.getElementById('admin-tbody');
+  if(accounts.length===0){
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">🗂️</div>Chưa có acc nào. Bấm "Thêm acc mới" để bắt đầu.</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = accounts.map(a=>{
+    const r = rarityOf(a.price);
+    const thumbHtml = a.avatar
+      ? `<img src="${a.avatar}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;">`
+      : `<div style="width:36px;height:36px;border-radius:6px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:16px;">${a.icon}</div>`;
+    return `
+    <tr>
+      <td>${thumbHtml}</td>
+      <td class="mono" style="color:var(--gold);">${a.code || '—'}</td>
+      <td>${a.game}</td>
+      <td>${a.title}</td>
+      <td>${a.rank}</td>
+      <td class="mono">${fmt(a.price)}</td>
+      <td><span class="rarity-tag ${r.cls}" style="position:static;">${r.label}</span></td>
+      <td>
+        <div class="row-actions">
+          <button class="icon-btn" data-edit="${a.id}" title="Sửa">✎</button>
+          <button class="icon-btn danger" data-del="${a.id}" title="Xóa">🗑</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('[data-edit]').forEach(btn=>{
+    btn.onclick = ()=> openModal(Number(btn.dataset.edit));
+  });
+  tbody.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.onclick = ()=> deleteAccount(Number(btn.dataset.del));
+  });
+}
+
+function generateCode(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // tránh ký tự dễ nhầm 0/O, 1/I
+  let code = '';
+  for(let i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return 'LB-' + code;
+}
+
+let currentCode = '';
+
+function openModal(id){
+  editingId = id || null;
+  const overlay = document.getElementById('overlay');
+  document.getElementById('modal-title').textContent = id ? 'Sửa acc' : 'Thêm acc mới';
+  document.getElementById('f-avatar').value = '';
+  document.getElementById('f-details').value = '';
+  if(id){
+    const a = accounts.find(x=>x.id===id);
+    document.getElementById('f-game').value = a.game;
+    document.getElementById('f-rank').value = a.rank;
+    document.getElementById('f-price').value = a.price;
+    document.getElementById('f-icon').value = a.icon;
+    document.getElementById('f-desc').value = a.desc || '';
+    currentAvatar = a.avatar || null;
+    currentDetailImages = a.images ? [...a.images] : [];
+    currentCode = a.code || generateCode();
+  }else{
+    ['f-game','f-rank','f-price','f-icon','f-desc'].forEach(id=>document.getElementById(id).value='');
+    currentAvatar = null;
+    currentDetailImages = [];
+    currentCode = generateCode();
+  }
+  document.getElementById('f-code').value = currentCode;
+  updateAvatarPreview();
+  renderDetailGrid();
+  overlay.classList.add('show');
+}
+
+document.getElementById('code-refresh').onclick = ()=>{
+  currentCode = generateCode();
+  document.getElementById('f-code').value = currentCode;
+};
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  editingId = null;
+  currentAvatar = null;
+  currentDetailImages = [];
+}
+
+function updateAvatarPreview(){
+  const preview = document.getElementById('avatar-preview');
+  preview.innerHTML = currentAvatar ? `<img src="${currentAvatar}">` : '🖼️';
+}
+
+function renderDetailGrid(){
+  const grid = document.getElementById('detail-grid');
+  grid.innerHTML = currentDetailImages.map((src, i) => `
+    <div class="detail-thumb" data-view="${i}">
+      <img src="${src}">
+      <button type="button" class="del-btn" data-remove="${i}">🗑</button>
+    </div>
+  `).join('');
+  grid.querySelectorAll('[data-remove]').forEach(btn=>{
+    btn.onclick = (e)=>{
+      e.stopPropagation();
+      currentDetailImages.splice(Number(btn.dataset.remove), 1);
+      renderDetailGrid();
+    };
+  });
+  grid.querySelectorAll('[data-view]').forEach(el=>{
+    el.onclick = ()=>{
+      const all = currentAvatar ? [currentAvatar, ...currentDetailImages] : [...currentDetailImages];
+      openLightboxFromList(all, currentAvatar ? Number(el.dataset.view)+1 : Number(el.dataset.view));
+    };
+  });
+}
+
+// Resize giữ tỉ lệ 1720x1080, giới hạn chiều rộng để ảnh nhẹ nhưng vẫn nét
+function resizeImage(file, maxWidth){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let { width, height } = img;
+        if(width > maxWidth){
+          height = Math.round(height * (maxWidth/width));
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function saveForm(){
+  const game = document.getElementById('f-game').value.trim();
+  const rank = document.getElementById('f-rank').value.trim();
+  const price = Number(document.getElementById('f-price').value);
+  const icon = document.getElementById('f-icon').value.trim() || '🎮';
+  const desc = document.getElementById('f-desc').value.trim();
+
+  if(!game || !price){
+    showToast('Vui lòng điền đủ Game và Giá.');
+    return;
+  }
+
+  const title = rank ? `${game} · ${rank}` : game;
+  const payload = {game, title, rank, price, icon, desc, code: currentCode, avatar: currentAvatar, images: [...currentDetailImages]};
+  const row = accountToRow(payload);
+
+  try{
+    if(editingId){
+      const { error } = await supabaseClient.from('accounts').update(row).eq('id', editingId);
+      if(error) throw error;
+      showToast('Đã lưu thay đổi.');
+    }else{
+      const { error } = await supabaseClient.from('accounts').insert(row);
+      if(error) throw error;
+      showToast('Đã thêm acc mới.');
+    }
+    closeModal();
+    await loadAccounts();
+  }catch(e){
+    console.error('Supabase save error', e);
+    showToast('Lỗi khi lưu vào database, thử lại nhé.');
+  }
+}
+
+async function deleteAccount(id){
+  try{
+    const { error } = await supabaseClient.from('accounts').delete().eq('id', id);
+    if(error) throw error;
+    showToast('Đã xóa acc.');
+    await loadAccounts();
+  }catch(e){
+    console.error('Supabase delete error', e);
+    showToast('Lỗi khi xóa trên database, thử lại nhé.');
+  }
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// ---- LIGHTBOX (xem ảnh đại diện + ảnh chi tiết của 1 acc đã lưu) ----
+let lbImages = [];
+let lbIndex = 0;
+
+function openLightbox(accountId){
+  const a = accounts.find(x=>x.id===accountId);
+  if(!a) return;
+  const list = [...(a.avatar ? [a.avatar] : []), ...(a.images || [])];
+  if(list.length===0) return;
+  openLightboxFromList(list, 0);
+}
+
+function openLightboxFromList(list, startIndex){
+  lbImages = list;
+  lbIndex = Math.max(0, Math.min(startIndex, list.length-1));
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function renderLightbox(){
+  document.getElementById('lightbox-img').src = lbImages[lbIndex];
+  document.getElementById('lightbox-caption').textContent = `Ảnh ${lbIndex+1} / ${lbImages.length}`;
+  document.getElementById('lightbox-thumbs').innerHTML = lbImages.map((src,i)=>
+    `<img src="${src}" class="${i===lbIndex?'active':''}" data-i="${i}">`
+  ).join('');
+  document.querySelectorAll('#lightbox-thumbs img').forEach(img=>{
+    img.onclick = ()=>{ lbIndex = Number(img.dataset.i); renderLightbox(); };
+  });
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+document.getElementById('lightbox-close').onclick = closeLightbox;
+document.getElementById('lightbox').onclick = (e)=>{ if(e.target.id==='lightbox') closeLightbox(); };
+document.getElementById('lb-prev').onclick = ()=>{ lbIndex = (lbIndex-1+lbImages.length)%lbImages.length; renderLightbox(); };
+document.getElementById('lb-next').onclick = ()=>{ lbIndex = (lbIndex+1)%lbImages.length; renderLightbox(); };
+document.addEventListener('keydown', (e)=>{
+  if(!document.getElementById('lightbox').classList.contains('show')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') document.getElementById('lb-prev').click();
+  if(e.key==='ArrowRight') document.getElementById('lb-next').click();
+});
+
+// ---- Đăng nhập Quản trị (chỉ để demo giao diện, không phải bảo mật thật) ----
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'buithiyenbii00';
+let isAdminAuthed = false;
+
+function switchToView(view){
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view===view);
+  });
+  document.getElementById('view-shop').style.display = view==='shop' ? 'block' : 'none';
+  document.getElementById('view-admin').style.display = view==='admin' ? 'block' : 'none';
+}
+
+function openLoginOverlay(){
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  document.getElementById('login-overlay').classList.add('show');
+}
+
+function closeLoginOverlay(){
+  document.getElementById('login-overlay').classList.remove('show');
+}
+
+function attemptLogin(){
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if(user === ADMIN_USER && pass === ADMIN_PASS){
+    isAdminAuthed = true;
+    closeLoginOverlay();
+    switchToView('admin');
+  }else{
+    document.getElementById('login-error').classList.add('show');
+  }
+}
+
+document.getElementById('login-submit').onclick = attemptLogin;
+document.getElementById('login-cancel').onclick = ()=>{ closeLoginOverlay(); switchToView('shop'); };
+document.getElementById('login-pass').addEventListener('keydown', (e)=>{ if(e.key==='Enter') attemptLogin(); });
+document.getElementById('login-overlay').onclick = (e)=>{ if(e.target.id==='login-overlay'){ closeLoginOverlay(); switchToView('shop'); } };
+
+document.getElementById('logout-btn').onclick = ()=>{
+  isAdminAuthed = false;
+  switchToView('shop');
+  showToast('Đã đăng xuất khỏi Quản trị.');
+};
+
+// nav tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    const view = btn.dataset.view;
+    if(view === 'admin' && !isAdminAuthed){
+      openLoginOverlay();
+      return;
+    }
+    switchToView(view);
+  };
+});
+
+document.getElementById('open-add').onclick = ()=> openModal(null);
+document.getElementById('cancel-btn').onclick = closeModal;
+document.getElementById('save-btn').onclick = saveForm;
+document.getElementById('overlay').onclick = (e)=>{ if(e.target.id==='overlay') closeModal(); };
+
+document.getElementById('f-avatar').onchange = async (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ showToast('Vui lòng chọn file ảnh.'); return; }
+  try{
+    currentAvatar = await resizeImage(file, 900);
+    updateAvatarPreview();
+  }catch(err){
+    showToast('Không đọc được ảnh, thử lại.');
+  }
+};
+
+document.getElementById('remove-avatar').onclick = ()=>{
+  currentAvatar = null;
+  document.getElementById('f-avatar').value = '';
+  updateAvatarPreview();
+};
+
+document.getElementById('f-details').onchange = async (e)=>{
+  const files = Array.from(e.target.files || []);
+  if(files.length===0) return;
+  for(const file of files){
+    if(!file.type.startsWith('image/')) continue;
+    try{
+      const resized = await resizeImage(file, 900);
+      currentDetailImages.push(resized);
+    }catch(err){ /* bỏ qua ảnh lỗi */ }
+  }
+  renderDetailGrid();
+  e.target.value = '';
+};
+
+// ---- Combobox Game (FreeFire, Liên Quân, Roblox, TFT) ----
+const gameOptions = ['FreeFire','Liên Quân','Roblox','TFT'];
+const gameInput = document.getElementById('f-game');
+const gameList = document.getElementById('game-list');
+
+function renderGameList(filterVal){
+  const val = (filterVal || '').trim().toLowerCase();
+  const filtered = val ? gameOptions.filter(o=>o.toLowerCase().includes(val)) : gameOptions;
+  gameList.innerHTML = filtered.map(o=>
+    `<div class="combo-option ${o===gameInput.value?'selected':''}" data-val="${o}">${o}</div>`
+  ).join('') || `<div class="combo-option" style="color:var(--text-dim);">Không khớp game nào</div>`;
+  gameList.querySelectorAll('[data-val]').forEach(opt=>{
+    opt.onclick = ()=>{
+      gameInput.value = opt.dataset.val;
+      gameList.classList.remove('show');
+    };
+  });
+}
+
+gameInput.addEventListener('focus', ()=>{ renderGameList(gameInput.value); gameList.classList.add('show'); });
+gameInput.addEventListener('input', ()=>{ renderGameList(gameInput.value); gameList.classList.add('show'); });
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.combo-wrap')) gameList.classList.remove('show');
+});
+
+// ---- Combobox Cấp Prime (Prime 1 - Prime 8) ----
+const rankInput = document.getElementById('f-rank');
+const rankList = document.getElementById('rank-list');
+
+function renderRankList(filterVal){
+  const val = (filterVal || '').trim().toLowerCase();
+  const filtered = val ? primeOptions.filter(o=>o.toLowerCase().includes(val)) : primeOptions;
+  rankList.innerHTML = filtered.map(o=>
+    `<div class="combo-option ${o===rankInput.value?'selected':''}" data-val="${o}">${o}</div>`
+  ).join('') || `<div class="combo-option" style="color:var(--text-dim);">Không khớp cấp nào</div>`;
+  rankList.querySelectorAll('[data-val]').forEach(opt=>{
+    opt.onclick = ()=>{
+      rankInput.value = opt.dataset.val;
+      rankList.classList.remove('show');
+    };
+  });
+}
+
+rankInput.addEventListener('focus', ()=>{ renderRankList(rankInput.value); rankList.classList.add('show'); });
+rankInput.addEventListener('input', ()=>{ renderRankList(rankInput.value); rankList.classList.add('show'); });
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.combo-wrap')) rankList.classList.remove('show');
+});
+
+// ---- Bộ lọc Cấp Prime + sắp xếp giá (trang Cửa hàng) ----
+const primeFilterSelect = document.getElementById('prime-filter');
+primeFilterSelect.innerHTML = `<option value="all">Tất cả cấp Prime</option>` +
+  primeOptions.map(o=>`<option value="${o}">${o}</option>`).join('');
+
+primeFilterSelect.onchange = ()=>{
+  primeFilter = primeFilterSelect.value;
+  renderGrid();
+};
+
+document.getElementById('sort-select').onchange = (e)=>{
+  sortOrder = e.target.value;
+  renderGrid();
+};
+
+loadAccounts();
+</script>
+
+</body>
+</html>
